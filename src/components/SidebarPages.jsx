@@ -2,6 +2,7 @@ import IconButton from "./IconButton";
 import Conteudo from "./Conteudo";
 import AuthButton from "./AuthButton";
 import { GOOGLE_LOGIN_UI_ENABLED } from "../auth/featureFlags";
+import { BrandLogo, SettingsTrigger } from "./BrandLogo";
 
 // Seções planejadas: aparecem no menu, mas ainda não têm página.
 const EM_BREVE = [
@@ -19,20 +20,22 @@ export default function SidebarPages({ page, setPage, pageData, sidebarCollapsed
             <aside className="sidebar">
                 <div className="sidebar-topbar">
                     <a className="brand-lockup" href="#inicio" onClick={(event) => { event.preventDefault(); setPage("Início"); }} aria-label="Riff Theory — início">
-                        <span className="brand-mark"><img src="/icon.webp" alt="" title="Riff Theory" width="56" height="56" decoding="async" /></span>
-                        <span className="brand-copy"><strong>riff<span>theory</span></strong><small>STUDIO DE GUITARRA</small></span>
+                        <BrandLogo />
                     </a>
-                    <button
-                        className="sidebar-toggle"
-                        type="button"
-                        onClick={onToggleSidebar}
-                        aria-label="Ocultar barra lateral"
-                        title="Ocultar barra lateral"
-                    >
-                        <span aria-hidden="true" />
-                        <span aria-hidden="true" />
-                        <span aria-hidden="true" />
-                    </button>
+                    <div className="sidebar-topbar-actions">
+                        <SettingsTrigger compact />
+                        <button
+                            className="sidebar-toggle"
+                            type="button"
+                            onClick={onToggleSidebar}
+                            aria-label="Ocultar barra lateral"
+                            title="Ocultar barra lateral"
+                        >
+                            <span aria-hidden="true" />
+                            <span aria-hidden="true" />
+                            <span aria-hidden="true" />
+                        </button>
+                    </div>
                 </div>
                 {GOOGLE_LOGIN_UI_ENABLED && (
                     <div className="sidebar-avatar">

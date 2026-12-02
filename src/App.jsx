@@ -14,6 +14,8 @@ import { AuthProvider } from "./auth/AuthContext";
 import AccessConsent from "./components/AccessConsent";
 import AccessMonitor from "./components/pages/AccessMonitor";
 import SubscriptionModal from "./components/SubscriptionModal";
+import SettingsDrawer from "./components/SettingsDrawer";
+import WelcomeTour from "./components/WelcomeTour";
 
 const TOOL_PAGE_BY_SLUG = {
     acordes: "Dashboard",
@@ -114,6 +116,8 @@ function RiffTheoryApp() {
                 onClose={closeSubscription}
                 checkoutComplete={checkoutComplete}
             />
+            <SettingsDrawer />
+            <WelcomeTour />
         </>
     );
 }

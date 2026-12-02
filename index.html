@@ -39,6 +39,17 @@
         <link rel="shortcut icon" type="image/png" href="/rounded_icon.png" />
         <link rel="apple-touch-icon" href="/rounded_icon.png" />
         <link rel="stylesheet" href="/src/assets/style.css">
+        <script>
+            (() => {
+                try {
+                    const tema = localStorage.getItem("riffTheoryTheme");
+                    const temas = ["studio", "stage", "electric"];
+                    document.documentElement.dataset.theme = temas.includes(tema) ? tema : "studio";
+                } catch {
+                    document.documentElement.dataset.theme = "studio";
+                }
+            })();
+        </script>
         <script type="module" src="/src/main.jsx"></script>
         <meta name="keywords" content="teoria musical para guitarra, acordes de violão, escalas de guitarra, braço interativo, afinador online, tablaturas" />
         <script type="application/ld+json">
