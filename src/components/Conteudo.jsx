@@ -2,30 +2,18 @@ import React from "react";
 import Icone from "./Icone";
 import AuthButton from "./AuthButton";
 import { GOOGLE_LOGIN_UI_ENABLED } from "../auth/featureFlags";
-import { THONIC_BALOES, lerBaloesAtivos } from "./thonicBaloes";
+import { THONIC_BALOES } from "./thonicBaloes";
+import { BrandLogo, SettingsTrigger } from "./BrandLogo";
+import { usePreferences } from "../preferences/PreferencesContext";
 
 // Área principal: abas de ferramentas no topo, página atual e o botão
 // flutuante que abre o assistente (chat).
 export default function Conteudo({ page, setPage, pageData, sidebarCollapsed, onToggleSidebar }) {
     const abas = Object.entries(pageData).filter(([, item]) => item.aba);
-    const [baloesAtivos, setBaloesAtivos] = React.useState(lerBaloesAtivos);
+    const { bubblesEnabled: baloesAtivos } = usePreferences();
     const [balaoAtual, setBalaoAtual] = React.useState(-1);
     const [balaoVisivel, setBalaoVisivel] = React.useState(false);
     const timerBalaoRef = React.useRef(null);
-
-    React.useEffect(() => {
-        const atualizar = (evento) => {
-            const ativo = evento.detail?.baloesAtivos ?? lerBaloesAtivos();
-            setBaloesAtivos(ativo);
-            if (!ativo) setBalaoVisivel(false);
-        };
-        window.addEventListener("storage", atualizar);
-        window.addEventListener("riff-thonic-bubble-settings", atualizar);
-        return () => {
-            window.removeEventListener("storage", atualizar);
-            window.removeEventListener("riff-thonic-bubble-settings", atualizar);
-        };
-    }, []);
 
     React.useEffect(() => {
         window.clearTimeout(timerBalaoRef.current);
@@ -60,8 +48,11 @@ export default function Conteudo({ page, setPage, pageData, sidebarCollapsed, on
                 </button>
             )}
             <div className="auth-mobile">
-                <span className="mobile-brand"><img src="/icon.webp" alt="" title="Riff Theory" width="32" height="32" decoding="async" /><strong>riff<span>theory</span></strong></span>
-                {GOOGLE_LOGIN_UI_ENABLED && <AuthButton compact />}
+                <BrandLogo compact />
+                <div className="mobile-header-actions">
+                    <SettingsTrigger compact />
+                    {GOOGLE_LOGIN_UI_ENABLED && <AuthButton compact />}
+                </div>
             </div>
             <nav className="abas" aria-label="Ferramentas">
                 {abas.map(([chave, item]) => (

@@ -8,7 +8,7 @@ import { useAuth } from "../../auth/AuthContext";
 import { supabase } from "../../auth/supabase";
 import "./ChatbotTab.css";
 import Markdown from "react-markdown";
-import { THONIC_BALOES_ATIVOS_KEY, lerBaloesAtivos } from "../thonicBaloes";
+import { usePreferences } from "../../preferences/PreferencesContext";
 
 const CONVERSA_STORAGE_PREFIXO = "riffTheoryThonicConversation:v1:";
 const MAX_MENSAGENS_SALVAS = 100;
@@ -79,7 +79,7 @@ export default function ChatbotTab({ onOpenSubscription }) {
     const [carregandoConversa, setCarregandoConversa] = useState(false);
     const [erro, setErro] = useState("");
     const [configuracoesAbertas, setConfiguracoesAbertas] = useState(false);
-    const [baloesAtivos, setBaloesAtivos] = useState(lerBaloesAtivos);
+    const { bubblesEnabled: baloesAtivos, setBubblesEnabled } = usePreferences();
 
     const fimDaListaRef = useRef(null);
     const conversaCarregadaRef = useRef(false);
@@ -88,12 +88,7 @@ export default function ChatbotTab({ onOpenSubscription }) {
     const storageKey = user?.id ? `${CONVERSA_STORAGE_PREFIXO}${user.id}` : null;
 
     function alternarBaloes(evento) {
-        const ativo = evento.target.checked;
-        setBaloesAtivos(ativo);
-        window.localStorage.setItem(THONIC_BALOES_ATIVOS_KEY, ativo ? "1" : "0");
-        window.dispatchEvent(new CustomEvent("riff-thonic-bubble-settings", {
-            detail: { baloesAtivos: ativo },
-        }));
+        setBubblesEnabled(evento.target.checked);
     }
 
     useEffect(() => {
@@ -352,7 +347,7 @@ export default function ChatbotTab({ onOpenSubscription }) {
                                 <input type="checkbox" checked={baloesAtivos} onChange={alternarBaloes} />
                                 <span>Mostrar balões do Thonic</span>
                             </label>
-                            <small>Os balões aparecem no site a cada 3 minutos.</small>
+                            <small>Quando ativos, os balões aparecem no site durante a navegação.</small>
                         </div>
                     )}
                 </div>
