@@ -3,7 +3,7 @@ import { useGLTF, useAnimations } from "@react-three/drei";
 import { Canvas, createPortal, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import Barra from "./Barra";
-import AccessoryButton from "../AccessoryButton";
+import AccessoryButton from "./AccessoryButton";
 
 const THONIC_MODEL_PATH = "/3d_models/low_poly_textured_thonic_breathing.glb";
 
