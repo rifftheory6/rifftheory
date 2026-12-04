@@ -1,0 +1,39 @@
+{
+  "name": "rifftheory",
+  "version": "1.0.0",
+  "description": "<div align=\"center\">\r   <img src=\"/public/icon.jpg\" width=\"256\" height=\"256\">\r   <p>Riff Theory é capaz de te ajudar em todos os seus sonhos guitarreiros.</p>\r </div>",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test",
+    "preview": "vite preview",
+    "build:knowledge": "node scripts/build-knowledge.mjs",
+    "sync:drive": "node scripts/sync-drive.mjs",
+    "build:catalog": "npm run sync:drive && npm run build:knowledge"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.117.3",
+    "@vitejs/plugin-react": "^6.0.5",
+    "exceljs": "^4.4.0",
+    "image-size": "^2.0.4",
+    "jszip": "^3.10.2",
+    "music-metadata": "^12.1.0",
+    "pdf-parse": "^1.1.1",
+    "react": "^19.2.8",
+    "react-device-detect": "^2.2.3",
+    "react-dom": "^19.2.8",
+    "react-markdown": "^10.1.0",
+    "stripe": "^23.2.0"
+  },
+  "devDependencies": {
+    "rolldown": "^1.2.2",
+    "vite": "^8.3.4"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}

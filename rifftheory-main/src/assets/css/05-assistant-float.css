@@ -1,0 +1,17 @@
+.fab-chat {
+    position: fixed;
+    right: 26px;
+    bottom: 26px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--primaria);
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(31, 79, 143, 0.4);
+    z-index: 15;
+}
+.fab-chat-logo {
+    display: block;
+}

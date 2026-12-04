@@ -1,0 +1,8 @@
+.thonic-avatar {
+    display: inline-block;
+    flex: none;
+    object-fit: contain;
+    width: auto;
+    height: auto;
+    image-rendering: auto;
+}

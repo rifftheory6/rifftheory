@@ -1,0 +1,21 @@
+/*
+ * Entry point do CSS do Riff Theory.
+ * Os estilos foram separados por área do layout para facilitar manutenção.
+ * A ordem dos imports preserva a cascata visual existente.
+ */
+@import "./css/00-tokens-base.css";
+@import "./css/01-navigation.css";
+@import "./css/02-layout-components.css";
+@import "./css/03-fretboard-scales.css";
+@import "./css/04-home-guided.css";
+@import "./css/05-assistant-float.css";
+@import "./css/06-responsive.css";
+@import "./css/07-visual-theme.css";
+@import "./css/08-visual-music.css";
+@import "./css/09-editorial-motion.css";
+@import "./css/10-chatbot.css";
+@import "./css/11-reviews.css";
+@import "./css/12-sidebar-collapse.css";
+@import "./css/13-pratica.css";
+@import "./css/14-csp-safe-dynamic.css";
+@import "./css/15-brandkit-preferences.css";
