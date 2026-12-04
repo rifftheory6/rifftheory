@@ -1,0 +1,16 @@
+{
+  "routes": [
+    { "path": "/", "title": "Riff Theory" },
+    { "path": "/acordes/", "title": "Acordes de violão e guitarra" },
+    { "path": "/afinador/", "title": "Afinador de guitarra online" },
+    { "path": "/escalas/", "title": "Escalas de guitarra" },
+    { "path": "/metronomo/", "title": "Metrônomo online" },
+    { "path": "/tablaturas/", "title": "Tablaturas de guitarra" },
+    { "path": "/como-afinar-guitarra-violao/", "title": "Como afinar guitarra e violão" },
+    { "path": "/metronomo-para-guitarra/", "title": "Metrônomo para guitarra" },
+    { "path": "/tabmaker/", "title": "TabMaker: criar tablaturas" },
+    { "path": "/cifras-de-musicas/", "title": "Cifras de músicas" },
+    { "path": "/privacidade/", "title": "Política de privacidade" },
+    { "path": "/admin/acessos", "title": "Monitor de acessos" }
+  ]
+}

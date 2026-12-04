@@ -29,7 +29,8 @@
     "react-device-detect": "^2.2.3",
     "react-dom": "^19.2.8",
     "react-markdown": "^10.1.0",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "stripe": "^23.2.0"
   },
   "devDependencies": {
     "rolldown": "^1.2.2",

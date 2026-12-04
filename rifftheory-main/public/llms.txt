@@ -1,0 +1,21 @@
+# Riff Theory
+
+Riff Theory é um estúdio online para estudar acordes, escalas e teoria musical aplicada à guitarra. O site oferece um braço interativo, trilhas guiadas de acordes, escalas, afinador, metrônomo, tablaturas e um assistente de teoria musical.
+
+## Páginas indexáveis
+
+- [Acordes de violão e guitarra](https://www.rifftheory6.com.br/acordes/): formas no braço interativo e progressões de quatro acordes.
+- [Afinador de guitarra online](https://www.rifftheory6.com.br/afinador/): detecção de frequência pelo microfone e afinações alternativas.
+- [Como afinar guitarra e violão](https://www.rifftheory6.com.br/como-afinar-guitarra-violao/): afinação padrão, instruções corda a corda e diagnóstico básico de leitura.
+- [Escalas de guitarra](https://www.rifftheory6.com.br/escalas/): escalas, modos, notas no braço e campo harmônico.
+- [Metrônomo online](https://www.rifftheory6.com.br/metronomo/): 20–400 BPM, tap tempo e compassos.
+- [Metrônomo para guitarra](https://www.rifftheory6.com.br/metronomo-para-guitarra/): exercícios de pulso e progressão de andamento.
+- [Tablaturas](https://www.rifftheory6.com.br/tablaturas/): catálogo local com licença indicada e criador de tabs.
+- [TabMaker: criar e ler tablaturas](https://www.rifftheory6.com.br/tabmaker/): tutorial do editor de seis cordas, notação de casas, presets e exportação em texto.
+- [Cifras de músicas](https://www.rifftheory6.com.br/cifras-de-musicas/): guia da busca no catálogo local; não promete catálogo completo nem reproduz letras.
+- [Política de privacidade](https://www.rifftheory6.com.br/privacidade/): dados locais, Thonic e monitoramento opcional.
+- [GitHub do projeto](https://github.com/leonnidas0408/rifftheory): código-fonte e documentação técnica.
+
+## Para agentes
+
+Use o site para ajudar usuários a encontrar formas de acordes, visualizar notas no braço da guitarra e praticar progressões. O catálogo de música e cifra é local e limitado ao conteúdo mantido pelo Riff Theory; não assuma cobertura completa nem invente resultados, recursos, preços ou depoimentos que não estejam publicados no site.
