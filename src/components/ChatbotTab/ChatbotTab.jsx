@@ -9,6 +9,7 @@ import { supabase } from "../../auth/supabase";
 import "./ChatbotTab.css";
 import Markdown from "react-markdown";
 import { THONIC_BALOES_ATIVOS_KEY, lerBaloesAtivos } from "../thonicBaloes";
+import ChatbotAvatarPanel from "../ChatbotAvatarPanel";
 
 const CONVERSA_STORAGE_PREFIXO = "riffTheoryThonicConversation:v1:";
 const MAX_MENSAGENS_SALVAS = 100;
@@ -282,6 +283,7 @@ export default function ChatbotTab() {
         return (
             <div className="pagina chatbot-tab chatbot-gate">
                 <Barra titulo="Assistente de teoria" />
+                <ChatbotAvatarPanel/>
                 <section className="chatbot-gate-card" aria-labelledby="chatbot-gate-title">
                     <span className="chatbot-gate-icon" aria-hidden="true">Acesso protegido</span>
                     <h2 id="chatbot-gate-title">Entre para usar o Thonic</h2>
@@ -300,7 +302,7 @@ export default function ChatbotTab() {
     if (carregandoConversa) {
         return (
             <div className="pagina chatbot-tab chatbot-gate">
-                <Barra titulo="Assistente de teoria" />
+                <Barra titulo="Assistente de teoria"/>
                 <div className="chatbot-gate-card" role="status" aria-live="polite">
                     Recuperando sua conversa com o Thonic...
                 </div>
@@ -348,53 +350,52 @@ export default function ChatbotTab() {
                 </div>
             </div>
 
-            <div className="chatbot-mensagens">
-                {mensagens.map((mensagem, indice) => (
-                    <div
-                        key={`${mensagem.autor}-${indice}`}
-                        className={`chatbot-linha chatbot-linha-${mensagem.autor}`}
-                    >
-                        <span className="chatbot-avatar">
-                            {mensagem.autor === "bot" ? (
-                                <ThonicAvatar alt="Thonic" size={42} />
-                            ) : (
-                                <AvatarUsuario tamanho={42} />
-                            )}
-                        </span>
+                <div className="chatbot-mensagens">
+                    {mensagens.map((mensagem, indice) => (
+                        <div
+                            key={`${mensagem.autor}-${indice}`}
+                            className={`chatbot-linha chatbot-linha-${mensagem.autor}`}
+                        >
+                            <span className="chatbot-avatar">
+                                {mensagem.autor === "bot" ? (
+                                    <ThonicAvatar alt="Thonic" size={42} />
+                                ) : (
+                                    <AvatarUsuario tamanho={42} />
+                                )}
+                            </span>
 
-                        <div className={`chatbot-bolha chatbot-bolha-${mensagem.autor}`}>
-                            <Markdown>{mensagem.texto}</Markdown>
-                            {mensagem.anexos?.length > 0 && (
-                                <ul className="chatbot-anexos-mensagem" aria-label="Arquivos anexados nesta mensagem">
-                                    {mensagem.anexos.map((arquivo, arquivoIndice) => (
-                                        <li key={`${arquivo.nome}-${arquivoIndice}`}>
-                                            <Icone nome="clipe" tamanho={14} />
-                                            <span title={arquivo.tipo || "Arquivo anexado"}>{arquivo.nome}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                            <time>{mensagem.hora}</time>
+                            <div className={`chatbot-bolha chatbot-bolha-${mensagem.autor}`}>
+                                <Markdown>{mensagem.texto}</Markdown>
+                                {mensagem.anexos?.length > 0 && (
+                                    <ul className="chatbot-anexos-mensagem" aria-label="Arquivos anexados nesta mensagem">
+                                        {mensagem.anexos.map((arquivo, arquivoIndice) => (
+                                            <li key={`${arquivo.nome}-${arquivoIndice}`}>
+                                                <Icone nome="clipe" tamanho={14} />
+                                                <span title={arquivo.tipo || "Arquivo anexado"}>{arquivo.nome}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                                <time>{mensagem.hora}</time>
+                            </div>
                         </div>
-                    </div>
-                ))}
+                    ))}
 
-
-                {carregando && (
-                    <div className="chatbot-linha chatbot-linha-bot">
-                        <span className="chatbot-avatar">
-                            <ThonicAvatar alt="Thonic está digitando" size={42} />
-                        </span>
-                        <div className="chatbot-bolha chatbot-bolha-bot chatbot-digitando">
-                            <span></span>
-                            <span></span>
-                            <span></span>
+                    {carregando && (
+                        <div className="chatbot-linha chatbot-linha-bot">
+                            <span className="chatbot-avatar">
+                                <ThonicAvatar alt="Thonic está digitando" size={42} />
+                            </span>
+                            <div className="chatbot-bolha chatbot-bolha-bot chatbot-digitando">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
                         </div>
-                    </div>
-                )}
+                    )}
 
-                <div ref={fimDaListaRef} />
-            </div>
+                    <div ref={fimDaListaRef} />
+                </div>
 
             {mensagens.length <= 1 && !carregando && (
                 <section className="chatbot-perguntas" aria-label="Exemplos de perguntas sobre teoria musical">
